@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="books.html" class="active">Books</a>
+    <a href="members.html">Members</a>
+    <a href="borrowings.html">Borrowings</a>
+    <a href="fines.html">Fines</a>
+    <a href="staff.html">Staff</a>
+  </nav>
+  <div class="search-container">
+    <input type="text" id="searchBooks" placeholder="Search Books by Title">
+    <button onclick="filterBooks()">Search</button>
+  </div>
+  
+  <h2>Books</h2>
+  <div style="display: flex; align-items: center;">
+    <button id="infoButton" class="info-button">🕮</button>
+    <span class="info-button-label"> Toggle On/Off</span>
+  </div>
+  <div id="infoPopup" class="popup">
+    <p>
+      This page lets you manage the librarys book collection. Use the search bar to find books by title and the form to add new ones, ensuring the <strong>ISBN</strong> is a unique <strong>13-digit number</strong> (every ISBN <strong>must</strong> be different and 13 numbers in order to add a new book entry). The table displays all current records, where you can edit or delete entries using the "Actions" column.
+    </p>
+  </div>
+  <form id="addBookForm">
+    <input type="hidden" id="bookID">
+    <input type="text" id="title" placeholder="Title" required>
+    <input type="text" id="author" placeholder="Author" required>
+    <input type="number" id="publication_year" placeholder="Publication Year" min="1" required>
+    <input type="text" id="genre" placeholder="Genre" required>
+    <input type="text" id="isbn" placeholder="ISBN (13 digits)" pattern="\d{13}" required>
+    <input type="number" id="copy_available" placeholder="Copies Available" min="0" required>
+    <button type="submit">Add Book</button>
+  </form>
+
+  <table id="booksTable">
+    <thead>
+      <tr>
+        <th>Book ID</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Publication Year</th>
+        <th>Genre</th>
+        <th>ISBN</th>
+        <th>Copies Available</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
+
+
+

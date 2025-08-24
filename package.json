@@ -1,0 +1,19 @@
+{
+  "name": "activity2",
+  "version": "1.0.0",
+  "description": "A basic library management system",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Noshin",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.19.0",
+    "express": "^4.21.1",
+    "forever": "^4.0.3",
+    "mysql": "^2.18.1",
+    "mysql2": "^2.2.5",
+    "pm2": "^5.4.2"
+  }
+}

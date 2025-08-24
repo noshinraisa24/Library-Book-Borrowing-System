@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="books.html">Books</a>
+    <a href="members.html">Members</a>
+    <a href="borrowings.html">Borrowings</a>
+    <a href="fines.html">Fines</a>
+    <a href="staff.html" class="active">Staff</a>
+  </nav>  
+  <div class="search-container">
+    <input type="text" id="searchStaff" placeholder="Search Staff by Name">
+    <button onclick="filterStaff()">Search</button>
+  </div>  
+
+  <h2>Staff</h2>
+  <div style="display: flex; align-items: center;">
+    <button id="infoButton" class="info-button">🕮</button>
+    <span class="info-button-label"> Toggle On/Off</span>
+  </div>
+  <div id="infoPopup" class="popup">
+    <p>
+       To add a new staff member, fill out the form with their Name, Position, Email, and Hire Date. <strong>Ensure that the Name, Email, and Hire Date are unique and do not already exist in the current staff table</strong> to successfully add the entry. The <strong>Staff ID</strong> is automatically generated and will update to <strong>NULL</strong> in related tables, such as Borrowings, if a staff member is deleted. Use the "Actions" column in the table to edit or remove staff records.  
+    </p>
+  </div>
+  <form id="addStaffForm">
+    <input type="hidden" id="staffID">
+    <input type="text" id="staff_name" placeholder="Name" required>
+    <input type="text" id="staff_position" placeholder="Position" required>
+    <input type="email" id="staff_email" placeholder="Email" required>
+    <label for="hire_date">Hire Date:</label>
+    <input type="date" id="hire_date" required>
+    <button type="submit">Add Staff</button>
+  </form>
+
+  <table id="staffTable">
+    <thead>
+      <tr>
+        <th>Staff ID</th>
+        <th>Name</th>
+        <th>Position</th>
+        <th>Email</th>
+        <th>Hire Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
+
+
+
+
+

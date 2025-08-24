@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="books.html">Books</a>
+    <a href="members.html" class="active">Members</a>
+    <a href="borrowings.html">Borrowings</a>
+    <a href="fines.html">Fines</a>
+    <a href="staff.html">Staff</a>
+  </nav>  
+  <div class="search-container">
+    <input type="text" id="searchMembers" placeholder="Search Members by Name">
+    <button onclick="filterMembers()">Search</button>
+  </div>
+  
+  <h2>Members</h2>
+  <div style="display: flex; align-items: center;">
+    <button id="infoButton" class="info-button">🕮</button>
+    <span class="info-button-label"> Toggle On/Off</span>
+  </div>
+  <div id="infoPopup" class="popup">
+    <p>
+      To add a new member, fill out the form with the required details, including Name, Email, Phone Number, Address, and Join Date. <strong>Ensure that the Name, Email, Phone Number, Address, and Join Date are unique and do not already exist in the current members table to successfully add the entry.</strong>The Member ID is automatically linked and updated in the Borrowings and Fines tables whenever applicable. The table displays all members, where you can edit or delete records using the "Actions" column. 
+    </p>
+  </div>
+  <form id="addMemberForm">
+    <input type="hidden" id="memberID">
+    <input type="text" id="member_name" placeholder="Name" required>
+    <input type="email" id="member_email" placeholder="Email" required>
+    <input type="text" id="member_phone" placeholder="Phone Number">
+    <input type="text" id="member_address" placeholder="Address">
+    <label for="join_date">Join Date:</label>
+    <input type="date" id="join_date">
+    <button type="submit">Add Member</button>
+  </form>
+
+  <table id="membersTable">
+    <thead>
+      <tr>
+        <th>Member ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone Number</th>
+        <th>Address</th>
+        <th>Join Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
+
+

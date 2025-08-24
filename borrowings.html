@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borrowings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="books.html">Books</a>
+    <a href="members.html">Members</a>
+    <a href="borrowings.html" class="active">Borrowings</a>
+    <a href="fines.html">Fines</a>
+    <a href="staff.html">Staff</a>
+  </nav>  
+  <div class="search-container">
+    <input type="text" id="searchBorrowings" placeholder="Search Borrowings by Member ID">
+    <button onclick="filterBorrowings()">Search</button>
+  </div>  
+  
+  <h2>Borrowings</h2>
+  <div style="display: flex; align-items: center;">
+    <button id="infoButton" class="info-button">🕮</button>
+    <span class="info-button-label"> Toggle On/Off</span>
+  </div>
+  <div id="infoPopup" class="popup">
+    <p>
+      Before adding or updating a record in the borrowings table, users must verify that both the <strong>Book ID</strong> and <strong>Member ID</strong>  exist in the database. Dropdown menus for the corresponding labels will display IDs from the Members and Books tables. If a staff member is deleted from the database, the associated <strong>Staff ID</strong> will automatically update to <strong>NULL</strong>. Additionally, borrowing records will be removed if their linked <strong>Member ID</strong> or <strong>Book ID</strong> no longer exists in the database. 
+    </p>
+  </div>
+  <form id="addBorrowingForm">
+    <input type="hidden" id="borrowingID">
+    
+
+    <label for="member_id">Member id</label>
+    <select id="member_id">
+    </select>
+
+  
+     
+      <label for="book_id"> Book id</label>
+      <select id="book_id">
+        
+      </select>
+    <label for="borrow_date">Borrow Date:</label>
+    <input type="date" id="borrow_date" required>
+    
+    <label for="due_date">Due Date:</label>
+    <input type="date" id="due_date" required>
+    
+    <label for="return_date">Return Date:</label>
+    <input type="date" id="return_date">
+    
+    <label for="staff_id">Staff id</label>
+    <select id="staff_id">
+      <option value="" selected disabled>Select Staff ID</option>
+    </select>
+
+    <button type="submit">Add Borrowing</button>
+  </form>
+
+  <table id="borrowingsTable">
+    <thead>
+      <tr>
+        <th>Borrowing ID</th>
+        <th>Member ID</th>
+        <th>Book ID</th>
+        <th>Borrow Date</th>
+        <th>Due Date</th>
+        <th>Return Date</th>
+        <th>Staff ID</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
+
+
+
+
+

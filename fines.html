@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fines</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="books.html">Books</a>
+    <a href="members.html">Members</a>
+    <a href="borrowings.html">Borrowings</a>
+    <a href="fines.html" class="active">Fines</a>
+    <a href="staff.html">Staff</a>
+  </nav>  
+  <div class="search-container">
+    <input type="text" id="searchFines" placeholder="Search Fines by Member ID">
+    <button onclick="filterFines()">Search</button>
+  </div>
+
+  <h2>Fines</h2>
+  <div style="display: flex; align-items: center;">
+    <button id="infoButton" class="info-button">🕮</button>
+    <span class="info-button-label"> Toggle On/Off</span>
+  </div>
+  <div id="infoPopup" class="popup">
+    <p>
+      To add a new fine, select a <strong>Borrowing ID</strong> and <strong>Member ID</strong> from the dropdown menus, then specify the fine amount and paid status (don't check box for unpaid status) before submitting the form. Ensure the selected Borrowing ID and Member ID exist in the respective tables. The fines table displays all records, where you can edit or delete entries using the "Actions" column. 
+    </p>
+  </div>
+  <form id="addFineForm">
+    <input type="hidden" id="fineID">
+    <label for="borrowing_id">Borrowing id</label>
+    <select id="borrowing_id"> </select>
+    <label for="fine_member_id">Member id</label>
+    <select id="fine_member_id"> </select>
+    <input type="number" id="fine_amount" placeholder="Amount" min="0" step="0.01" required>
+    <label for="paid_status">Paid:</label>
+    <input type="checkbox" id="paid_status">
+    <button type="submit">Add Fine</button>
+  </form>
+
+  <table id="finesTable">
+    <thead>
+      <tr>
+        <th>Fine ID</th>
+        <th>Borrowing ID</th>
+        <th>Member ID</th>
+        <th>Amount</th>
+        <th>Paid Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
+
+
